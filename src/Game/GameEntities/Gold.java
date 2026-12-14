@@ -1,4 +1,4 @@
 package Game.GameEntities;
 
-public class Mine {
+public class Gold {
 }
