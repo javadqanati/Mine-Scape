@@ -1,7 +1,7 @@
 package UI;
 
 import Game.GameEntities.Entity;
-import Game.GameEntities.MemoryFragment;
+import Game.GameEntities.Gold;
 import Game.GameEntities.PlayerLife;
 import Launcher.GamePanel;
 import Utils.GameTimer;
@@ -10,20 +10,20 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 
 public class PlayScreen extends Screen implements GameFinishable {
-    private final BufferedImage memoryFragmentImg;
+    private final BufferedImage goldImg;
     private final BufferedImage full_heart, half_heart, heart_blank;
     private static final GameTimer timer  = new GameTimer(120);
     private static boolean gameFinished   = false;
     private static boolean optionsOn      = false;
-    private StoryWindow storyWindow;
+    private RuleBox ruleBox;
 
     public PlayScreen(GamePanel gp) {
         super(gp, "PLAY");
 
-        Entity memoryFragment = new MemoryFragment(gp);
+        Entity gold = new Gold(gp);
         Entity playerLife     = new PlayerLife(gp);
 
-        memoryFragmentImg = memoryFragment.getCurrentSprite(DOWN(), 0);
+        goldImg = gold.getCurrentSprite(DOWN(), 0);
 
         BufferedImage[] heartFrames = playerLife.getDownSprites();
         full_heart  = heartFrames[0];
@@ -32,7 +32,7 @@ public class PlayScreen extends Screen implements GameFinishable {
     }
 
     public void loadStory(String resourcePath) {
-        this.storyWindow = new StoryWindow(getGp(), resourcePath);
+        this.RuleBox = new RuleBox(getGp(), resourcePath);
     }
 
     @Override
@@ -73,7 +73,7 @@ public class PlayScreen extends Screen implements GameFinishable {
 
     @Override
     public void draw(Graphics2D g2) {
-        if (getGp().getGameStateManager().isStory()) {
+        if (getGp().getGameStateManager().isRuleBox()) {
             storyWindow.draw(g2);
             return;
         }
@@ -107,7 +107,7 @@ public class PlayScreen extends Screen implements GameFinishable {
 
         g2.setFont(getScreenfont().deriveFont(Font.BOLD, 30f));
         g2.setColor(Color.WHITE);
-        g2.drawImage(memoryFragmentImg,
+        g2.drawImage(goldImg,
                 getGp().getTileSize()/2, getGp().getTileSize()/2,
                 getGp().getTileSize(), getGp().getTileSize(), null);
         g2.drawString("x " + getGp().getPlayer().getCollectedFragments(), 74, 65);

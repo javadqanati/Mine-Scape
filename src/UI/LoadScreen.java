@@ -36,7 +36,7 @@ public class LoadScreen extends Screen {
             System.out.println("elapsed time finished");
             gp.getGameController().loadGame();
             startTime = -1;
-            getGp().getGameStateManager().setStory();
+            getGp().getGameStateManager().setRuleBox();
         }
 
     }

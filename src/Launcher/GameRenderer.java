@@ -19,7 +19,7 @@ public class GameRenderer extends JPanel {
         double scaleY = (double) screenHeight / gp.getOriginalScreenHeight();
         g2.scale(scaleX, scaleY);
 
-        if (gp.getGameStateManager().isPlaying() || gp.getGameStateManager().isStory()) {
+        if (gp.getGameStateManager().isPlaying() || gp.getGameStateManager().isRuleBox()) {
             gp.getMaze().draw(g2);
             for (Entity e : gp.getEntityManager().getEntities()) e.draw(g2);
             for (Enemy en : gp.getEntityManager().getEnemies()) en.draw(g2);
