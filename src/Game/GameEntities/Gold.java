@@ -7,13 +7,13 @@ public final class Gold extends Entity implements Interactable{
 
     public Gold(GamePanel gp) {
         super(gp);
-        setName("Memory Fragment");
+        setName("Gold");
         getImages();
     }
 
     @Override
     public void getImages() {
-        BufferedImage sprite = getMaker().objectImageSetup("/Object/Magic");
+        BufferedImage sprite = getMaker().objectImageSetup("/Object/Gold");
 
         if (sprite != null) {
             setSpriteFrames(getDirection(), sprite);
@@ -22,7 +22,7 @@ public final class Gold extends Entity implements Interactable{
 
     @Override
     public void onPlayerInteract(Player player) {
-        getGp().getAudioManager().playSE("Memory Fragment");
+        getGp().getAudioManager().playSE("Gold");
         Player.setCollectedFragments(player.getCollectedFragments() + 1);
         player.getGp().getEntityManager().getEntities().remove(this);
     }

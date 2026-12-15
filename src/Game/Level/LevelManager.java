@@ -52,7 +52,7 @@ public class LevelManager {
     public void loadCurrentLevel() {
         Level lvl = levels.get(currentIndex);
         System.out.println("Loading level index " + currentIndex + ", mapFile=" + lvl.mapFile());
-        gp.getMaze().loadMaze(lvl.mapFile());
+        gp.getMine().loadMaze(lvl.mapFile());
         gp.getEntitySetter().loadEntities(lvl.entities(), lvl.enemies());
     }
 

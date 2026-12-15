@@ -43,8 +43,8 @@ public class CollisionChecker {
         int topRow    = area.y / tileSize;
         int bottomRow = (area.y + area.height - 1) / tileSize;
 
-        var map   = gp.getMaze().getMapTileNum();
-        var tiles = gp.getMaze().getTile();
+        var map   = gp.getMine().getMapTileNum();
+        var tiles = gp.getMine().getTile();
 
         boolean collision = false;
         DirectionType dir = character.getDirection();
@@ -92,24 +92,24 @@ public class CollisionChecker {
         }
     }
 
-    public void checkEntity(Character character, List<Enemy> targets) {
-        Rectangle area = projectedArea(character);
-
-        for (Enemy t : targets) {
-            if (t == null) continue;
-
-            Rectangle other = new Rectangle(
-                    t.getWorldX() + t.getSolidArea().x,
-                    t.getWorldY() + t.getSolidArea().y,
-                    t.getSolidArea().width,
-                    t.getSolidArea().height
-            );
-
-            if (area.intersects(other)) {
-                character.setCollisionOn(true);
-            }
-        }
-    }
+//    public void checkEntity(Character character, List<Enemy> targets) {
+//        Rectangle area = projectedArea(character);
+//
+//        for (Enemy t : targets) {
+//            if (t == null) continue;
+//
+//            Rectangle other = new Rectangle(
+//                    t.getWorldX() + t.getSolidArea().x,
+//                    t.getWorldY() + t.getSolidArea().y,
+//                    t.getSolidArea().width,
+//                    t.getSolidArea().height
+//            );
+//
+//            if (area.intersects(other)) {
+//                character.setCollisionOn(true);
+//            }
+//        }
+//    }
 
     public boolean checkPlayer(Character character) {
         Rectangle area = projectedArea(character);

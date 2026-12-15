@@ -26,8 +26,14 @@ public class Screen implements CustomFontProvider {
     }
 
     public void draw(Graphics2D g2){
-        Color darkBlue = new Color(15, 28, 67);
-        g2.setColor(darkBlue);
+        Color upGradient = new Color(10, 11, 15);
+        Color downGradient = new Color(22, 27, 42);
+
+        g2.setPaint(new GradientPaint(
+                0, 0, upGradient,
+                0, gp.getScreenHeight(), downGradient
+        ));
+
         g2.fillRect(0, 0, gp.getScreenWidth(), gp.getScreenHeight());
 
         if (!notification.isEmpty()) {

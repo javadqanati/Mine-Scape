@@ -1,11 +1,10 @@
 package Launcher;
 
 import Audio.AudioManager;
-import Data.*;
+import Utils.*;
 import Game.GameEntities.*;
 import Game.Level.LevelLoader;
 import Game.Level.LevelManager;
-import Utils.GameStateManager;
 import Input.*;
 import UI.*;
 import javax.swing.*;
@@ -15,13 +14,13 @@ import java.util.Map;
 
 public class GamePanel extends JPanel {
     private final PlayerManager playerManager;
-    private final Maze maze;
+    private final Mine mine;
     private final EntitySetter entitySetter;
     private final EntityManager entityManager;
     private static final GameStateManager gameStateManager=new GameStateManager();
     private final GameController gameController;
     private static WindowManager windowManager;
-    private final int originalTileSize=16;
+    private final int originalTileSize=32;
     private final int scale=3;
     private final int tileSize=originalTileSize * scale;
     private static int screenWidth, screenHeight;
@@ -50,7 +49,7 @@ public class GamePanel extends JPanel {
         add(renderer, BorderLayout.CENTER);
 
         playerManager=new PlayerManager(this);
-        maze=new Maze(this);
+        mine =new Mine(this);
         entityManager=new EntityManager();
         entitySetter=new EntitySetter(this, entityManager);
         List<String> levelFiles=new LevelLoader("res/levels")
@@ -81,7 +80,7 @@ public class GamePanel extends JPanel {
     public int getScreenHeight(){ return screenHeight; }
     public AudioManager getAudioManager(){ return audioManager; }
     public Player getPlayer(){ return playerManager.getPlayer(); }
-    public Maze getMaze(){ return maze; }
+    public Mine getMine(){ return mine; }
     public GameStateManager getGameStateManager(){ return gameStateManager; }
     public PlayerInputHandler getPlayerInputHandler(){ return playerHandler; }
     public PlayerManager getPlayerManager(){ return playerManager; }

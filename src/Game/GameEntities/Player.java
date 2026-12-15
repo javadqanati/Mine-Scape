@@ -49,10 +49,10 @@ public final class Player extends Character {
 
     @Override
     public void getImages() {
-        loadSprites("/Player/javaneaksposht", "/Player/javaneposht",
-                "/Player/nim2", "/Player/nim2edame",
-                "/Player/nim", "/Player/nimedame",
-                "/Player/javane", "/Player/javaneaks");
+        loadSprites("/Player/Move/javaneaksposht", "/Player/Move/javaneposht",
+                "/Player/Move/nim2", "/Player/Move/nim2edame",
+                "/Player/Move/nim", "/Player/Move/nimedame",
+                "/Player/Move/javane", "/Player/Move/javaneaks");
     }
 
     @Override
@@ -86,9 +86,9 @@ public final class Player extends Character {
         setCollisionOn(false);
         getChecker().checkTile(this);
         getChecker().checkObject(this, true);
-
-        List<Enemy> enemies = getGp().getEntityManager().getEnemies();
-        getChecker().checkEntity(this, enemies);
+//
+//        List<Enemy> enemies = getGp().getEntityManager().getEnemies();
+//        getChecker().checkEntity(this, enemies);
 
         if (!isCollisionOn()) {
             DirectionType dir = getDirection();

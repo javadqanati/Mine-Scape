@@ -32,7 +32,7 @@ public class PlayScreen extends Screen implements GameFinishable {
     }
 
     public void loadStory(String resourcePath) {
-        this.RuleBox = new RuleBox(getGp(), resourcePath);
+        this.ruleBox = new RuleBox(getGp(), resourcePath);
     }
 
     @Override
@@ -74,7 +74,7 @@ public class PlayScreen extends Screen implements GameFinishable {
     @Override
     public void draw(Graphics2D g2) {
         if (getGp().getGameStateManager().isRuleBox()) {
-            storyWindow.draw(g2);
+            ruleBox.draw(g2);
             return;
         }
         if (optionsOn) {

@@ -1,6 +1,6 @@
 package Launcher;
 
-import Game.GameEntities.Enemy;
+
 import Game.GameEntities.Entity;
 import javax.swing.*;
 import java.awt.*;
@@ -20,9 +20,9 @@ public class GameRenderer extends JPanel {
         g2.scale(scaleX, scaleY);
 
         if (gp.getGameStateManager().isPlaying() || gp.getGameStateManager().isRuleBox()) {
-            gp.getMaze().draw(g2);
+            gp.getMine().draw(g2);
             for (Entity e : gp.getEntityManager().getEntities()) e.draw(g2);
-            for (Enemy en : gp.getEntityManager().getEnemies()) en.draw(g2);
+//            for (Enemy en : gp.getEntityManager().getEnemies()) en.draw(g2);
             gp.getPlayer().draw(g2);
         }
 
@@ -32,9 +32,9 @@ public class GameRenderer extends JPanel {
     public static void update() {
         if (gp.getGameStateManager().isPlaying()) {
             gp.getPlayerManager().getPlayer().update();
-            for (Enemy e : gp.getEntityManager().getEnemies()) {
-                e.update();
-            }
+//            for (Enemy e : gp.getEntityManager().getEnemies()) {
+//                e.update();
+//            }
         }
         if (gp.getGameStateManager().isPaused()) {
             gp.getGameStateManager().setPause();

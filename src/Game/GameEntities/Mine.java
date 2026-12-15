@@ -22,7 +22,7 @@ public class Mine {
 
     public Mine(GamePanel gamePanel) {
         this.gamePanel = gamePanel;
-        tile = new Tile[10];
+        tile = new Tile[20];
         mapTileNum = new int[maxWorldCol][maxWorldRow];
         getTileImage();
     }
@@ -56,8 +56,23 @@ public class Mine {
 
 
     public void getTileImage() {
-        setUpTile(1, "kaf", false);
-        setUpTile(0, "sang", true);
+        setUpTile(1, "passable/01_floor_stone_scattered", false);
+        setUpTile(9, "passable/02_floor_gravel", false);
+        setUpTile(10, "passable/03_floor_cracked_slate", false);
+        setUpTile(11, "passable/04_floor_blue_ore", false);
+        setUpTile(12, "passable/05_floor_copper_dust", false);
+        setUpTile(13, "passable/06_floor_ice_ore", false);
+        setUpTile(14, "passable/07_floor_pebbles", false);
+        setUpTile(15, "passable/08_floor_dark_slate", false);
+
+        setUpTile(0, "unpassable/01_wall_rough_boulders", true);
+        setUpTile(2, "unpassable/02_wall_layered_slate", true);
+        setUpTile(3, "unpassable/03_wall_jagged_rock", true);
+        setUpTile(4, "unpassable/04_wall_chiseled_stone", true);
+        setUpTile(5, "unpassable/05_wall_copper_vein", true);
+        setUpTile(6, "unpassable/06_wall_blue_crystal_vein", true);
+        setUpTile(7, "unpassable/07_wall_broken_rock", true);
+        setUpTile(8, "unpassable/08_wall_dark_rock", true);
     }
 
     public void setUpTile(int index, String imagePath, boolean passable) {
