@@ -1,8 +1,8 @@
 package Game.GameEntities;
 
 import Launcher.GamePanel;
-import graphicals.CollisionChecker;
-import graphicals.SpriteMaker;
+import Graphics.CollisionChecker;
+import Graphics.SpriteMaker;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.EnumMap;

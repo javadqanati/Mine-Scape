@@ -1,4 +1,4 @@
 package Utils;
 
-public class EntityConfig {
+public record EntityConfig(String type, int x, int y) {
 }
