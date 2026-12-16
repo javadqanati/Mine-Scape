@@ -1,3 +1,4 @@
+
 package Utils;
 
 import java.text.DecimalFormat;
@@ -5,35 +6,44 @@ import java.text.DecimalFormat;
 public class GameTimer {
     private final double startSeconds;
     private double remainingTime;
-    private double accumulator;
+
     private final DecimalFormat df = new DecimalFormat("#0");
     private volatile boolean frozen = false;
 
+    private long lastUpdateTime;
+
     public GameTimer(double startSeconds) {
-        this.startSeconds  = startSeconds;
+        this.startSeconds = startSeconds;
         this.remainingTime = startSeconds;
-        this.accumulator   = 0;
+        this.lastUpdateTime = System.nanoTime();
     }
 
     public void update(boolean isPlaying) {
+
+        long currentTime = System.nanoTime();
+
+        double deltaTime =
+                (currentTime - lastUpdateTime) / 1_000_000_000.0;
+
+        lastUpdateTime = currentTime;
+
         if (!isPlaying || isFinished() || frozen) return;
 
-        accumulator += 1.0 / 60.0;
-        if (accumulator >= 1.0) {
-            remainingTime -= 1.0;
-            accumulator  -= 1.0;
-            if (remainingTime < 0) {
-                remainingTime = 0;
-            }
+        remainingTime -= deltaTime;
+
+        if (remainingTime < 0) {
+            remainingTime = 0;
         }
     }
 
     public void freezeTime() {
         frozen = true;
+        lastUpdateTime = System.nanoTime();
     }
 
     public void unfreezeTime() {
         frozen = false;
+        lastUpdateTime = System.nanoTime();
     }
 
     public boolean isFinished() {
@@ -42,7 +52,7 @@ public class GameTimer {
 
     public void reset() {
         remainingTime = startSeconds;
-        accumulator   = 0;
+        lastUpdateTime = System.nanoTime();
     }
 
     public String getFormatted() {

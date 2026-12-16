@@ -1,6 +1,38 @@
+
 {
   "mapFile": "/maps/level1.txt",
   "entities": [
-    { "type": "Exit",            "x": 24, "y": 39 }
-    ]
+    {
+      "type": "Exit",
+      "x": 24,
+      "y": 39
+    }
+  ],
+  "enemies": [
+    {
+      "type": "FallingRock",
+      "x": 16,
+      "y": 11
+    },
+    {
+      "type": "FallingRock",
+      "x": 19,
+      "y": 48
+    },
+    {
+      "type": "FallingRock",
+      "x": 22,
+      "y": 40
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 11,
+      "y": 30
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 22,
+      "y": 46
+    }
+  ]
 }

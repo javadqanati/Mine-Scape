@@ -2,5 +2,8 @@
     "mapFile": "/maps/level5.txt",
   "entities": [
     { "type": "Exit",            "x": 24, "y": 39 }
+  ],
+  "enemies": [
+
   ]
   }

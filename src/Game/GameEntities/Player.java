@@ -49,6 +49,13 @@ public final class Player extends Character {
         invincibleCounter = 0;
     }
 
+    public void takeDamage(int amount){
+        if (invincible) return;
+        setHealth(Math.max(0, getHealth()) - amount);
+        invincible = true;
+        invincibleCounter = 0;
+    }
+
     @Override
     public void update() {
         checkGameOver();

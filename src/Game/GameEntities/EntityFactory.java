@@ -17,6 +17,8 @@ public class EntityFactory {
         register("SpeedBoost", SpeedBoost::new);
         register("ExtraLife", ExtraLife::new);
         register("TimeFreeze", TimeFreeze::new);
+        register("FallingRock", FallingRock::new);
+        register("ExplodingRock", ExplodingRock::new);
 
 
     }
