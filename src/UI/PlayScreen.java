@@ -110,7 +110,7 @@ public class PlayScreen extends Screen implements GameFinishable {
         g2.drawImage(goldImg,
                 getGp().getTileSize()/2, getGp().getTileSize()/2,
                 getGp().getTileSize(), getGp().getTileSize(), null);
-        g2.drawString("x " + getGp().getPlayer().getCollectedFragments(), 74, 65);
+        g2.drawString("x " + getGp().getPlayer().getCollectedGolds(), 74, 65);
 
         boolean isPlaying = getGp().getGameStateManager().isPlaying();
         timer.update(isPlaying);

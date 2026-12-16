@@ -64,7 +64,7 @@ public class MarketScreen extends Screen {
         int fragmentTextY = startY + totalPowerUpHeight + tileSize;
 
         g2.setFont(getScreenfont().deriveFont(Font.PLAIN, 30F));
-        String fragmentText = "Memory Fragments: " + player.getCollectedFragments();
+        String fragmentText = "Memory Fragments: " + player.getCollectedGolds();
         g2.drawString(fragmentText, tileSize * 2, fragmentTextY);
     }
 }

@@ -23,8 +23,8 @@ public abstract class Character extends Entity {
         super.animate(frameThreshold);
     }
 
-    protected void loadSprites(String pathUp1, String pathUp2, String pathLeft1, String pathLeft2,
-                               String pathRight1, String pathRight2, String pathDown1,  String pathDown2) {
+    protected void loadMoveSprite(String pathUp1, String pathUp2, String pathLeft1, String pathLeft2,
+                                  String pathRight1, String pathRight2, String pathDown1, String pathDown2) {
         BufferedImage up1 = getMaker().characterSkinSetup(pathUp1);
         BufferedImage up2 = getMaker().characterSkinSetup(pathUp2);
         BufferedImage left1 = getMaker().characterSkinSetup(pathLeft1);
@@ -39,6 +39,8 @@ public abstract class Character extends Entity {
         setSpriteFrames(LEFT(), left1, left2);
         setSpriteFrames(RIGHT(), right1, right2);
     }
+
+
 
     public boolean isCollisionOn()             { return collisionOn; }
     public void setCollisionOn(boolean collisionOn) { this.collisionOn = collisionOn; }

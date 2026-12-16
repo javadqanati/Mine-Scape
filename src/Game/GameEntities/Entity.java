@@ -7,7 +7,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.EnumMap;
 
-public abstract class Entity implements DirectionType{
+public abstract class Entity implements DirectionType {
     private int worldX, worldY;
     private String name;
     private boolean passable = false;
@@ -129,7 +129,7 @@ public abstract class Entity implements DirectionType{
     public int getSpriteNum()                               { return spriteNum; }
     public void setSpriteNum(int spriteNum)                 { this.spriteNum = spriteNum; }
     public GamePanel getGp()                                { return gp; }
-    public BufferedImage[] getDownSprites()                 { return sprites.get(Direction.DOWN);}
+    public BufferedImage[] getDownSprites()                 { return sprites.get(direction.DOWN);}
     public int getWorldX()                                  { return worldX; }
     public void setWorldX(int worldX)                       { this.worldX = worldX; }
     public int getWorldY()                                  { return worldY; }
@@ -142,4 +142,5 @@ public abstract class Entity implements DirectionType{
     public CollisionChecker getChecker() {
         return checker;
     }
+
 }

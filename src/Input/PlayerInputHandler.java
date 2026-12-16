@@ -4,7 +4,7 @@ import java.awt.event.KeyEvent;
 
 public class PlayerInputHandler {
     private final KeyboardInputHandler keyboard;
-    private boolean upPressed, downPressed, leftPressed, rightPressed;
+    private boolean upPressed, downPressed, leftPressed, rightPressed, minePressed;
 
     public PlayerInputHandler(KeyboardInputHandler keyboard) {
         this.keyboard = keyboard;
@@ -16,6 +16,7 @@ public class PlayerInputHandler {
         keyboard.bindKey(KeyEvent.VK_S, () -> downPressed = true);
         keyboard.bindKey(KeyEvent.VK_A, () -> leftPressed = true);
         keyboard.bindKey(KeyEvent.VK_D, () -> rightPressed = true);
+        keyboard.bindKey(KeyEvent.VK_F, () -> minePressed = true);
     }
 
     public void unbindKeys(KeyEvent e) {
@@ -24,6 +25,7 @@ public class PlayerInputHandler {
         if (code == KeyEvent.VK_S) downPressed = false;
         if (code == KeyEvent.VK_A) leftPressed = false;
         if (code == KeyEvent.VK_D) rightPressed = false;
+        if (code == KeyEvent.VK_F) minePressed = false;
     }
 
     public boolean isUpPressed() {
@@ -40,6 +42,10 @@ public class PlayerInputHandler {
 
     public boolean isRightPressed() {
         return rightPressed;
+    }
+
+    public boolean isMinePressed() {
+        return minePressed;
     }
 
     public boolean isMovementKeyPressed() {

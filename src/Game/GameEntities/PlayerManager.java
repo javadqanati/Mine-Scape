@@ -31,7 +31,7 @@ public class PlayerManager {
         player.setDefaultPosition();
         player.restoreLife();
         player.getPowerUps().clear();
-        Player.setCollectedFragments(9);
+        Player.setCollectedGolds(9);
         dataManager.loadConfig();
     }
 

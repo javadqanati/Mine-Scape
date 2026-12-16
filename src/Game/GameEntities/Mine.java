@@ -73,6 +73,8 @@ public class Mine {
         setUpTile(6, "unpassable/06_wall_blue_crystal_vein", true);
         setUpTile(7, "unpassable/07_wall_broken_rock", true);
         setUpTile(8, "unpassable/08_wall_dark_rock", true);
+        setUpTile(16, "gold_ore", true);
+        tile[16].setMinable(true);
     }
 
     public void setUpTile(int index, String imagePath, boolean passable) {

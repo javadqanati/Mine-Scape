@@ -23,7 +23,7 @@ public final class Gold extends Entity implements Interactable{
     @Override
     public void onPlayerInteract(Player player) {
         getGp().getAudioManager().playSE("Gold");
-        Player.setCollectedFragments(player.getCollectedFragments() + 1);
+        Player.setCollectedGolds(player.getCollectedGolds() + 1);
         player.getGp().getEntityManager().getEntities().remove(this);
     }
 }
