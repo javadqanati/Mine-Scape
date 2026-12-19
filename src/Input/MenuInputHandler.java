@@ -2,10 +2,10 @@ package Input;
 
 import Launcher.GamePanel;
 import UI.Screen;
+
 import java.util.List;
 
 public class MenuInputHandler extends ScreenInputHandler {
-
     public MenuInputHandler(KeyboardInputHandler keyboard, Screen screen, GamePanel gp) {
         super("MENU", keyboard, screen, gp);
         initializeMenuOptions();
@@ -16,17 +16,17 @@ public class MenuInputHandler extends ScreenInputHandler {
         getScreen().setOptions(List.of(
                 "Play",
                 "Load",
+                "Rules",
                 "Settings",
                 "Quit"
         ));
-
         setOptionActions(List.of(
                 this::startNewGame,
                 this::loadGame,
+                this::openRules,
                 this::openSettings,
                 this::quitGame
         ));
-
         getScreen().setCommandNum(0);
     }
 
@@ -36,6 +36,11 @@ public class MenuInputHandler extends ScreenInputHandler {
 
     private void loadGame() {
         getGp().getGameStateManager().setLoad();
+    }
+
+    private void openRules() {
+        getGp().getScreens().get("RULE_LIST").setCommandNum(0);
+        getGp().getGameStateManager().setRuleList();
     }
 
     private void openSettings() {

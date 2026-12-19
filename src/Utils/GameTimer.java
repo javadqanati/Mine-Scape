@@ -58,4 +58,10 @@ public class GameTimer {
     public String getFormatted() {
         return df.format(remainingTime) + "s";
     }
+
+    public double getRemainingSeconds() {
+        return remainingTime;
+    }
+
+    public void addTime(double s) { remainingTime += s; }
 }

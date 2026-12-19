@@ -1,6 +1,8 @@
 package Game.GameEntities;
 
 import Launcher.GamePanel;
+import Rules.GameEventType;
+
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
@@ -58,6 +60,7 @@ public final class FallingRock extends Enemy {
             return;
         }
         if (blockedBelow()) {
+            getGp().getRuleEngine().fire(GameEventType.ROCK_FELL);
             remove();
             return;
         }

@@ -130,4 +130,6 @@ public class PlayScreen extends Screen implements GameFinishable {
     public GameTimer getTimer() {
         return timer;
     }
+
+    public RuleBox getRuleBox() { return ruleBox; }
 }

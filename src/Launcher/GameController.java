@@ -42,10 +42,12 @@ public class GameController {
         gp.getPlayerManager().resetPlayer();
         gp.getScreenManager().get("PLAY").resetTimer();
         gp.getScreenManager().get("PLAY").loadStory(getStoryPath(levelIndex));
+        gp.getRuleEngine().reset();
         gameStateManager.setLoad();
     }
 
     public void startNewGameFromMenu() {
+        gp.getRuleEngine().reset();
         lvlMgr.startNewGame();
         gp.getEntitySetter().loadEntities(
                 lvlMgr.getEntityConfigs(),
@@ -55,6 +57,7 @@ public class GameController {
     }
 
     public void loadGame() {
+        gp.getRuleEngine().reset();
         lvlMgr.loadProgressAndBegin();
         gp.getEntitySetter().loadEntities(
                 lvlMgr.getEntityConfigs(),

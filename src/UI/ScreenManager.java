@@ -20,6 +20,8 @@ public class ScreenManager {
         new MarketScreen(gp);
         new GameOverScreen(gp);
         new LoadScreen(gp);
+        new RuleFormScreen(gp);
+        new RuleListScreen(gp);
         screens.put("STORY", screens.get("PLAY"));
     }
 

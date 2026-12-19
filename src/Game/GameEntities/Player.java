@@ -3,6 +3,8 @@ package Game.GameEntities;
 import Game.GameEntities.Powerup.PowerUp;
 import Input.PlayerInputHandler;
 import Launcher.GamePanel;
+import Rules.GameEventType;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -256,7 +258,7 @@ public final class Player extends Character {
 
         // Add one gold
         collectedGolds++;
-
+        getGp().getRuleEngine().fire(GameEventType.GOLD_COLLECTED);
         // Replace mined tile with a passable floor tile
         map[targetCol][targetRow] = PASSABLE_TILE_ID;
     }

@@ -10,7 +10,9 @@ public class GameStateManager {
         INVENTORY,
         MARKET,
         GAMEOVER,
-        RULEBOX
+        RULE_FORM,
+        RULE_LIST,
+        RULE_BOX
     }
 
     private State currentState = State.PLAY;
@@ -56,10 +58,13 @@ public class GameStateManager {
     public void setGameOver() {
         currentState = State.GAMEOVER;
     }
+    public void setRuleForm() {currentState = State.RULE_FORM;}
+    public void setRuleList() {currentState = State.RULE_LIST;}
     public boolean isRuleBox() {
-        return currentState == State.RULEBOX;
+        return currentState == State.RULE_BOX;
     }
-    public void setRuleBox() {
-        currentState = State.RULEBOX;
-    }
+    public void setRuleBox() {currentState = State.RULE_BOX;}
+
+
+
 }

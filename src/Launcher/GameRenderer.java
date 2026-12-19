@@ -36,6 +36,7 @@ public class GameRenderer extends JPanel {
             for (Enemy e : gp.getEntityManager().getEnemies()) {
                 e.update();
             }
+            gp.getRuleEngine().update();
             gp.getEntityManager().getEnemies().removeIf(Enemy::isRemoved);
         }
         if (gp.getGameStateManager().isPaused()) {

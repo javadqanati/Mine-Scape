@@ -1,6 +1,8 @@
 package Launcher;
 
 import Audio.AudioManager;
+import Rules.RuleEngine;
+import Rules.RuleSet;
 import Utils.*;
 import Game.GameEntities.*;
 import Game.Level.LevelLoader;
@@ -9,6 +11,7 @@ import Input.*;
 import UI.*;
 import javax.swing.*;
 import java.awt.*;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
@@ -29,6 +32,8 @@ public class GamePanel extends JPanel {
     private final PlayerInputHandler playerHandler=new PlayerInputHandler(keyboardInputHandler);
     private final ScreenManager screenManager;
     private final PersistenceService persistence;
+    private final RuleSet ruleSet = new RuleSet(Path.of("Saved_rules.txt"));
+    private final RuleEngine ruleEngine = new RuleEngine(this, ruleSet);
     private final HUDRenderer hudRenderer;
     private final GameRenderer renderer=new GameRenderer(this);
     private final GameLoop loop=new GameLoop(
@@ -47,7 +52,7 @@ public class GamePanel extends JPanel {
         setFocusable(true);
         setLayout(new BorderLayout());
         add(renderer, BorderLayout.CENTER);
-
+        ruleSet.load();
         playerManager=new PlayerManager(this);
         mine =new Mine(this);
         entityManager=new EntityManager();
@@ -110,5 +115,13 @@ public class GamePanel extends JPanel {
     }
     public GameController getGameController() {
         return gameController;
+    }
+
+    public RuleSet getRuleSet() {
+        return ruleSet;
+    }
+
+    public RuleEngine getRuleEngine() {
+        return ruleEngine;
     }
 }

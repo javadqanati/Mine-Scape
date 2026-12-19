@@ -1,6 +1,8 @@
 package Game.GameEntities;
 
 import Launcher.GamePanel;
+import Rules.GameEventType;
+
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -54,6 +56,7 @@ public final class ExplodingRock extends Enemy {
         state = State.EXPLODING;
         ticks = 0;
         if (distanceToPlayerInTiles() <= BLAST_TILES) hurtPlayer();
+        getGp().getRuleEngine().fire(GameEventType.ROCK_EXPLODED);
     }
 
     @Override
