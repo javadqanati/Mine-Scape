@@ -14,7 +14,6 @@ public final class SoundEffect extends Sound {
 
     public void setSoundEffect(String name, String path) {
         getClipUrls().put(name, getClass().getResource("/sound/sfx/" + path + ".wav"));
-        System.out.println(getClipUrls().get(name)+ "has been set");
     }
 
     public void setEffect(String name) {

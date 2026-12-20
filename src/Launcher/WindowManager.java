@@ -46,8 +46,4 @@ public class WindowManager {
         gamePanel.getPersistence().setFullScreenOn(isFullscreen);
         window.setVisible(true);
     }
-
-    public JFrame getWindow() {
-        return window;
-    }
 }

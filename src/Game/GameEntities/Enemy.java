@@ -49,5 +49,4 @@ public abstract class Enemy extends Entity {
 
     public void remove() { removed = true; }
     public boolean isRemoved() { return removed; }
-    public int getDamage() { return damage; }
 }

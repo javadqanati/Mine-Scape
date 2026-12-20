@@ -25,12 +25,11 @@ public final class Player extends Character {
         UP, DOWN, LEFT, RIGHT
     }
     private final EnumMap<Mine, BufferedImage[]> miningSprites = new EnumMap<>(Mine.class);
-
     private boolean mining = false;
     private int miningTicks = 0;
-
     private static final int MINING_DURATION = 22;
     private static final int PASSABLE_TILE_ID = 1;
+
     public Player(GamePanel gp, PlayerInputHandler handler) {
         super(gp);
         this.playerInputHandler = handler;
@@ -53,7 +52,7 @@ public final class Player extends Character {
 
     public void takeDamage(int amount){
         if (invincible) return;
-        setHealth(Math.max(0, getHealth()) - amount);
+        setHealth(Math.max(0, getHealth() - amount));
         invincible = true;
         invincibleCounter = 0;
     }
@@ -69,31 +68,20 @@ public final class Player extends Character {
 
     @Override
     public void getImages() {
-        loadMoveSprite("/Player/Move/javaneaksposht", "/Player/Move/javaneposht",
-                "/Player/Move/nim2", "/Player/Move/nim2edame",
-                "/Player/Move/nim", "/Player/Move/nimedame",
-                "/Player/Move/javane", "/Player/Move/javaneaks");
-
-
-        loadMineSprites("/Player/Hit/up_01", "/Player/Hit/up_02",
-                "/Player/Hit/left_01", "/Player/Hit/left_02",
-                "/Player/Hit/right_01", "/Player/Hit/right_02",
-                "/Player/Hit/down_01", "/Player/Hit/down_02");
+        loadMoveSprite();
+        loadMineSprites();
     }
 
-    private void loadMineSprites(String pathUp1, String pathUp2,
-                                 String pathLeft1, String pathLeft2,
-                                 String pathRight1, String pathRight2,
-                                 String pathDown1, String pathDown2) {
+    private void loadMineSprites() {
 
-        BufferedImage up1 = getMaker().characterSkinSetup(pathUp1);
-        BufferedImage up2 = getMaker().characterSkinSetup(pathUp2);
-        BufferedImage left1 = getMaker().characterSkinSetup(pathLeft1);
-        BufferedImage left2 = getMaker().characterSkinSetup(pathLeft2);
-        BufferedImage right1 = getMaker().characterSkinSetup(pathRight1);
-        BufferedImage right2 = getMaker().characterSkinSetup(pathRight2);
-        BufferedImage down1 = getMaker().characterSkinSetup(pathDown1);
-        BufferedImage down2 = getMaker().characterSkinSetup(pathDown2);
+        BufferedImage up1 = getMaker().characterSkinSetup("/Player/Hit/up_01");
+        BufferedImage up2 = getMaker().characterSkinSetup("/Player/Hit/up_02");
+        BufferedImage left1 = getMaker().characterSkinSetup("/Player/Hit/left_01");
+        BufferedImage left2 = getMaker().characterSkinSetup("/Player/Hit/left_02");
+        BufferedImage right1 = getMaker().characterSkinSetup("/Player/Hit/right_01");
+        BufferedImage right2 = getMaker().characterSkinSetup("/Player/Hit/right_02");
+        BufferedImage down1 = getMaker().characterSkinSetup("/Player/Hit/down_01");
+        BufferedImage down2 = getMaker().characterSkinSetup("/Player/Hit/down_02");
 
         miningSprites.put(Mine.UP, new BufferedImage[]{up1, up2});
         miningSprites.put(Mine.DOWN, new BufferedImage[]{down1, down2});
@@ -188,16 +176,13 @@ public final class Player extends Character {
         int[][] map = mineMap.getMapTileNum();
         Tile[] tiles = mineMap.getTile();
 
-        // Check map boundaries
         if (col < 0 || col >= map.length ||
                 row < 0 || row >= map[0].length) {
             return;
         }
 
-        // Get the target tile
         int tileNum = map[col][row];
 
-        // Check if the target tile is minable
         if (tileNum >= 0 && tileNum < tiles.length &&
                 tiles[tileNum] != null &&
                 tiles[tileNum].isMinable()) {
@@ -213,7 +198,6 @@ public final class Player extends Character {
 
         int tileSize = getGp().getTileSize();
 
-        // Get the center of the player's collision area
         int playerCol = (getWorldX() + getSolidArea().x
                 + getSolidArea().width / 2) / tileSize;
 
@@ -256,10 +240,8 @@ public final class Player extends Character {
         miningTicks = 0;
         setSpriteNum(1);
 
-        // Add one gold
         collectedGolds++;
         getGp().getRuleEngine().fire(GameEventType.GOLD_COLLECTED);
-        // Replace mined tile with a passable floor tile
         map[targetCol][targetRow] = PASSABLE_TILE_ID;
     }
 
@@ -267,9 +249,6 @@ public final class Player extends Character {
         setCollisionOn(false);
         getChecker().checkTile(this);
         getChecker().checkObject(this, true);
-//
-//        List<Enemy> enemies = getGp().getEntityManager().getEnemies();
-//        getChecker().checkEntity(this, enemies);
 
         if (!isCollisionOn()) {
             DirectionType dir = getDirection();
@@ -319,7 +298,6 @@ public final class Player extends Character {
 
     public void addPowerUp(PowerUp pu)    { powerUps.add(pu); }
     public List<PowerUp> getPowerUps()    { return powerUps; }
-    public LinkedList<Point> getTrail()   { return trail; }
     public int getCollectedGolds()    { return collectedGolds; }
     public void usePowerUp(String type) {
         powerUps.removeIf(pu -> {
@@ -329,10 +307,6 @@ public final class Player extends Character {
             }
             return false;
         });
-    }
-    public boolean isInvincible()         { return !invincible; }
-    public static void setInvincible(boolean invincible) {
-        Player.invincible = invincible;
     }
     public int getScreenX()               { return screenX; }
     public int getScreenY()               { return screenY; }

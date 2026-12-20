@@ -10,7 +10,6 @@ import Utils.GameTimer;
 
 import java.util.Set;
 
-/** The only door rules have to the game: they read and change the game through this class. */
 public class GameContext {
     public static final Set<String> VARIABLES = Set.of("gold", "time_left", "health", "rocks");
     public static final int FPS = 60;

@@ -16,7 +16,6 @@ public final class Rule {
         this.actions = List.copyOf(actions);
     }
 
-    /** The rule as text in the rule language (this is what gets saved to the file). */
     public String getSource() {
         return source;
     }

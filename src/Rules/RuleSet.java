@@ -8,7 +8,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/** The rules the player has defined. Every change is saved to a text file. */
 public class RuleSet {
     public static final int MAX_RULES = 5;
     private static final Logger LOGGER = Logger.getLogger(RuleSet.class.getName());

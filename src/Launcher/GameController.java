@@ -41,7 +41,7 @@ public class GameController {
     public void loadPlayScreenForLevel(int levelIndex) {
         gp.getPlayerManager().resetPlayer();
         gp.getScreenManager().get("PLAY").resetTimer();
-        gp.getScreenManager().get("PLAY").loadStory(getStoryPath(levelIndex));
+        gp.getScreenManager().get("PLAY").loadRules(getStoryPath(levelIndex));
         gp.getRuleEngine().reset();
         gameStateManager.setLoad();
     }

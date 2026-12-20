@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
-/** Maps a keyword of the rule language to the code that builds its object. */
 public class KeywordRegistry<T> {
     private record Entry<E>(int arity, Function<String[], E> factory) {}
 

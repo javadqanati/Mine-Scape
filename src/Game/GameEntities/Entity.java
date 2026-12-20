@@ -85,28 +85,24 @@ public abstract class Entity implements DirectionType {
         if (frames == null || frames.length == 0) {
             return null;
         }
-        int idx = Math.min(Math.max(num - 1, 0), frames.length - 1);
+        int idx = Math.clamp(num - 1, 0, frames.length - 1);
         return frames[idx];
     }
-
     public BufferedImage getCurrentSprite() {
         return getCurrentSprite(direction, getSpriteNum());
     }
-
     public void setDirection(DirectionType dirType) {
         if (!(dirType instanceof Direction)) {
             throw new IllegalArgumentException("Invalid direction: " + dirType);
         }
         this.direction = (Direction) dirType;
     }
-
     public void setSpriteFrames(DirectionType dirType, BufferedImage... frames) {
         if (!(dirType instanceof Direction)) {
             throw new IllegalArgumentException("Invalid direction: " + dirType);
         }
         sprites.put((Direction) dirType, frames);
     }
-
     public DirectionType getDirection() {
         return direction;
     }
@@ -129,7 +125,7 @@ public abstract class Entity implements DirectionType {
     public int getSpriteNum()                               { return spriteNum; }
     public void setSpriteNum(int spriteNum)                 { this.spriteNum = spriteNum; }
     public GamePanel getGp()                                { return gp; }
-    public BufferedImage[] getDownSprites()                 { return sprites.get(direction.DOWN);}
+    public BufferedImage[] getDownSprites()                 { return sprites.get(Direction.DOWN);}
     public int getWorldX()                                  { return worldX; }
     public void setWorldX(int worldX)                       { this.worldX = worldX; }
     public int getWorldY()                                  { return worldY; }

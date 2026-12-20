@@ -44,7 +44,6 @@ public class RuleBox extends Screen {
         }
     }
 
-    /** Rebuilds the list of rules written by the player. */
     public void refreshPlayerRules() {
         playerRuleLines.clear();
         int boxWidthPx = getGp().getScreenWidth() - getGp().getTileSize() * 6;

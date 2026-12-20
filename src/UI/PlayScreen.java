@@ -31,7 +31,7 @@ public class PlayScreen extends Screen implements GameFinishable {
         heart_blank = heartFrames[2];
     }
 
-    public void loadStory(String resourcePath) {
+    public void loadRules(String resourcePath) {
         this.ruleBox = new RuleBox(getGp(), resourcePath);
     }
 

@@ -14,7 +14,6 @@ public class AudioManager {
 
     public void toggleMusicMute() {
         musicMuted = !musicMuted;
-        System.out.println("musicMuted = " + musicMuted);
 
         Clip clip = music.getClip();
         if (musicMuted) {

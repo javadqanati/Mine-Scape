@@ -11,7 +11,6 @@ public class EntityFactory {
     private static final Map<String, Function<GamePanel, Entity>> registry = new HashMap<>();
 
     static {
-
         register("Exit", Exit::new);
         register("Gold", Gold::new);
         register("SpeedBoost", SpeedBoost::new);
@@ -19,8 +18,6 @@ public class EntityFactory {
         register("TimeFreeze", TimeFreeze::new);
         register("FallingRock", FallingRock::new);
         register("ExplodingRock", ExplodingRock::new);
-
-
     }
 
     private static void register(String type, Function<GamePanel, Entity> creator) {

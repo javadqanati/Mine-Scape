@@ -2,7 +2,6 @@ package UI;
 
 import java.util.List;
 
-/** One row of the rule form: a name and a list of choices the player cycles through. */
 public class ChoiceField {
     private final String name;
     private final List<String> labels;
@@ -15,7 +14,6 @@ public class ChoiceField {
         this.tokens = tokens;
     }
 
-    /** A field whose shown text and rule text are the same. */
     public static ChoiceField same(String name, List<String> values) {
         return new ChoiceField(name, values, values);
     }

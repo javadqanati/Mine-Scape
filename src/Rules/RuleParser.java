@@ -3,10 +3,7 @@ package Rules;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Grammar:  WHEN event [IF condition] DO action [; action]...
- * condition: comparisons joined by AND, OR, NOT (AND binds tighter than OR). No parentheses.
- */
+
 public class RuleParser {
     private final KeywordRegistry<Event> events = new KeywordRegistry<>();
     private final KeywordRegistry<Action> actions = new KeywordRegistry<>();

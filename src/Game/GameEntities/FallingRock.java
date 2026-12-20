@@ -83,7 +83,6 @@ public final class FallingRock extends Enemy {
         int col = (getWorldX() + ts / 2) / ts;
         int row = (getWorldY() + ts + FALL_SPEED - 1) / ts;
         if (col < 0 || col >= map.length || row < 0 || row >= map[0].length) return true;
-        // in this project Tile.isPassable() == true means the tile blocks movement
         return mine.getTile()[map[col][row]].isPassable();
     }
 

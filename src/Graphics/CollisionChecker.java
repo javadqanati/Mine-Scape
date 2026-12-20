@@ -69,8 +69,7 @@ public class CollisionChecker {
     public void checkObject(Character character, boolean player) {
         Rectangle area = projectedArea(character);
         var entities = gp.getEntityManager().getEntities();
-        for (int i = 0; i < entities.size(); i++) {
-            var e = entities.get(i);
+        for (Entity e : entities) {
             if (e == null) continue;
 
             Rectangle other = new Rectangle(
@@ -91,39 +90,4 @@ public class CollisionChecker {
         }
     }
 
-//    public void checkEntity(Character character, List<Enemy> targets) {
-//        Rectangle area = projectedArea(character);
-//
-//        for (Enemy t : targets) {
-//            if (t == null) continue;
-//
-//            Rectangle other = new Rectangle(
-//                    t.getWorldX() + t.getSolidArea().x,
-//                    t.getWorldY() + t.getSolidArea().y,
-//                    t.getSolidArea().width,
-//                    t.getSolidArea().height
-//            );
-//
-//            if (area.intersects(other)) {
-//                character.setCollisionOn(true);
-//            }
-//        }
-//    }
-
-    public boolean checkPlayer(Character character) {
-        Rectangle area = projectedArea(character);
-        var player = gp.getPlayer();
-        Rectangle other = new Rectangle(
-                player.getWorldX() + player.getSolidArea().x,
-                player.getWorldY() + player.getSolidArea().y,
-                player.getSolidArea().width,
-                player.getSolidArea().height
-        );
-
-        if (area.intersects(other)) {
-            character.setCollisionOn(true);
-            return true;
-        }
-        return false;
-    }
 }

@@ -18,13 +18,11 @@ public abstract class PowerUp extends Entity {
     }
 
     public abstract PowerUp createNewInstance();
+
     public abstract void apply();
 
     public int getCost() {
         return cost;
-    }
-    public void setCost(int cost) {
-        this.cost = cost;
     }
     public String getType() {
         return type;

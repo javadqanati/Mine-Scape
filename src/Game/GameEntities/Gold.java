@@ -15,7 +15,7 @@ public final class Gold extends Entity implements Interactable{
 
     @Override
     public void getImages() {
-        BufferedImage sprite = getMaker().objectImageSetup("/Object/Gold");
+        BufferedImage sprite = getMaker().objectImageSetup("/Object/gold");
 
         if (sprite != null) {
             setSpriteFrames(getDirection(), sprite);

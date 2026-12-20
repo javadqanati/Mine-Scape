@@ -9,7 +9,6 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The form where the player builds a new rule by choosing an option for each part. */
 public class RuleFormScreen extends Screen {
     private static final List<String> OPERATORS = List.of("<", "<=", ">", ">=", "==", "!=");
     private static final List<String> NUMBERS = List.of(
@@ -94,7 +93,6 @@ public class RuleFormScreen extends Screen {
         getGp().getGameStateManager().setRuleList();
     }
 
-    /** Turns the chosen options into a rule written in the rule language. */
     private String buildRuleText() throws RuleSyntaxException {
         List<String> conditions = new ArrayList<>();
         addCondition(conditions, variable1, operator1, value1);

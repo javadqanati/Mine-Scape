@@ -71,7 +71,7 @@ public class Screen implements CustomFontProvider {
 
     }
 
-    public void loadStory(String storyPath) {}
+    public void loadRules(String storyPath) {}
 
     public void setOptions(List<String> options) {
         this.options = options;

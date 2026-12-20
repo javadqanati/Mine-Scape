@@ -5,7 +5,6 @@ import Launcher.GamePanel;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/** Applies the rules. Events are queued and handled once per step, at a safe point. */
 public class RuleEngine {
     private final RuleSet ruleSet;
     private final GameContext ctx;
