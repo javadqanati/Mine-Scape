@@ -15,7 +15,6 @@ public class PlayScreen extends Screen implements GameFinishable {
     private static final GameTimer timer  = new GameTimer(120);
     private static boolean gameFinished   = false;
     private static boolean optionsOn      = false;
-    private RuleBox ruleBox;
 
     public PlayScreen(GamePanel gp) {
         super(gp, "PLAY");
@@ -31,9 +30,6 @@ public class PlayScreen extends Screen implements GameFinishable {
         heart_blank = heartFrames[2];
     }
 
-    public void loadRules(String resourcePath) {
-        this.ruleBox = new RuleBox(getGp(), resourcePath);
-    }
 
     @Override
     public void setGameFinished(boolean finished) {
@@ -73,10 +69,6 @@ public class PlayScreen extends Screen implements GameFinishable {
 
     @Override
     public void draw(Graphics2D g2) {
-        if (getGp().getGameStateManager().isRuleBox()) {
-            ruleBox.draw(g2);
-            return;
-        }
         if (optionsOn) {
             g2.setFont(getScreenfont().deriveFont(Font.BOLD, 50f));
             g2.setColor(Color.BLUE);
@@ -119,8 +111,24 @@ public class PlayScreen extends Screen implements GameFinishable {
             return;
         }
         g2.drawString("Time: " + timer.getFormatted(), getGp().getTileSize()*15, 65);
+        drawExitProgress(g2);
 
         drawPlayerLife(g2);
+        drawNotificationCentered(g2, getGp().getTileSize() * 3);
+    }
+
+    private void drawExitProgress(Graphics2D g2) {
+        int required = getGp().getGameController().getLevelManager().getGoldRequired();
+        if (required <= 0) return;
+        int mined = getGp().getPlayer().getLevelGold();
+        g2.setFont(getScreenfont().deriveFont(Font.BOLD, 24f));
+        if (mined >= required) {
+            g2.setColor(new Color(120, 230, 120));
+            g2.drawString("Exit is open!", 48, 176);
+        } else {
+            g2.setColor(Color.WHITE);
+            g2.drawString("Gold for exit: " + mined + "/" + required, 48, 176);
+        }
     }
 
     public boolean isGameFinished() {
@@ -131,5 +139,4 @@ public class PlayScreen extends Screen implements GameFinishable {
         return timer;
     }
 
-    public RuleBox getRuleBox() { return ruleBox; }
 }

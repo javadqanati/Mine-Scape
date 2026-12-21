@@ -22,7 +22,7 @@ public class Mine {
 
     public Mine(GamePanel gamePanel) {
         this.gamePanel = gamePanel;
-        tile = new Tile[20];
+        tile = new Tile[31];
         mapTileNum = new int[maxWorldCol][maxWorldRow];
         getTileImage();
     }
@@ -56,14 +56,16 @@ public class Mine {
 
 
     public void getTileImage() {
-        setUpTile(1, "passable/01_floor_stone_scattered", false);
+        setUpTile(1, "passable/path_center", false);
         setUpTile(9, "passable/02_floor_gravel", false);
-        setUpTile(10, "passable/03_floor_cracked_slate", false);
-        setUpTile(11, "passable/04_floor_blue_ore", false);
-        setUpTile(12, "passable/05_floor_copper_dust", false);
-        setUpTile(13, "passable/06_floor_ice_ore", false);
-        setUpTile(14, "passable/07_floor_pebbles", false);
-        setUpTile(15, "passable/08_floor_dark_slate", false);
+        setUpTile(10, "passable/path_edge_horizontal", false);
+        setUpTile(11, "passable/path_corner_br", false);
+        setUpTile(12, "passable/path_corner_tr", false);
+        setUpTile(13, "passable/path_corner_tl", false);
+        setUpTile(14, "passable/path_corner_bl", false);
+        setUpTile(15, "passable/path_edge_vertical", false);
+        setUpTile(17, "passable/path_end_left", false);
+        setUpTile(18, "passable/path_end_right", false);
 
         setUpTile(0, "unpassable/01_wall_rough_boulders", true);
         setUpTile(2, "unpassable/02_wall_layered_slate", true);
@@ -75,6 +77,19 @@ public class Mine {
         setUpTile(8, "unpassable/08_wall_dark_rock", true);
         setUpTile(16, "gold_ore", true);
         tile[16].setMinable(true);
+
+        setUpTile(19, "unpassable/wall_edge_floor_top", true);
+        setUpTile(20, "unpassable/wall_edge_floor_bottom", true);
+        setUpTile(21, "unpassable/wall_edge_floor_left", true);
+        setUpTile(22, "unpassable/wall_edge_floor_right", true);
+        setUpTile(23, "unpassable/wall_corner_outer_tl", true);
+        setUpTile(24, "unpassable/wall_corner_outer_tr", true);
+        setUpTile(25, "unpassable/wall_corner_outer_bl", true);
+        setUpTile(26, "unpassable/wall_corner_outer_br", true);
+        setUpTile(27, "unpassable/wall_corner_inner_tl", true);
+        setUpTile(28, "unpassable/wall_corner_inner_tr", true);
+        setUpTile(29, "unpassable/wall_corner_inner_bl", true);
+        setUpTile(30, "unpassable/wall_corner_inner_br", true);
     }
 
     public void setUpTile(int index, String imagePath, boolean passable) {

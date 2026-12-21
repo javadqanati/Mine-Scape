@@ -36,18 +36,26 @@ public class Screen implements CustomFontProvider {
 
         g2.fillRect(0, 0, gp.getScreenWidth(), gp.getScreenHeight());
 
-        if (!notification.isEmpty()) {
-            g2.setFont(font.deriveFont(Font.BOLD, 28f));
-            g2.setColor(Color.YELLOW);
-            int nx = (int) (getGp().getTileSize() * 8.5);
-            int ny = (int) (getGp().getTileSize() * 4.5);
-            g2.drawString(notification, nx, ny);
+        drawNotification(g2, (int) (getGp().getTileSize() * 8.5), (int) (getGp().getTileSize() * 4.5));
+    }
 
-            if (++notificationTimer > NOTIFICATION_DURATION) {
-                notification = "";
-                notificationTimer = 0;
-            }
+    protected void drawNotification(Graphics2D g2, int x, int y) {
+        if (notification.isEmpty()) return;
+        g2.setFont(font.deriveFont(Font.BOLD, 28f));
+        g2.setColor(Color.YELLOW);
+        g2.drawString(notification, x, y);
+
+        if (++notificationTimer > NOTIFICATION_DURATION) {
+            notification = "";
+            notificationTimer = 0;
         }
+    }
+
+    /** Draws the current notification horizontally centered (used by screens that do not paint a background). */
+    protected void drawNotificationCentered(Graphics2D g2, int y) {
+        if (notification.isEmpty()) return;
+        g2.setFont(font.deriveFont(Font.BOLD, 28f));
+        drawNotification(g2, getXforCenteredText(notification, g2), y);
     }
 
     public GamePanel getGp() {
@@ -71,7 +79,6 @@ public class Screen implements CustomFontProvider {
 
     }
 
-    public void loadRules(String storyPath) {}
 
     public void setOptions(List<String> options) {
         this.options = options;

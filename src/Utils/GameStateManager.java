@@ -15,7 +15,7 @@ public class GameStateManager {
         RULE_BOX
     }
 
-    private State currentState = State.PLAY;
+    private State currentState = State.MENU;
     public boolean isPlaying() {
         return currentState == State.PLAY;
     }

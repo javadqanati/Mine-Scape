@@ -1,0 +1,4 @@
+Reach the exit before the time runs out.
+Mine the gold ore to collect gold.
+Falling rocks drop when you walk under them.
+Exploding rocks blow up a moment after you get close.

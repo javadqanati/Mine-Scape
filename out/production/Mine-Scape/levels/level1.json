@@ -1,5 +1,6 @@
 {
   "mapFile": "/maps/level1.txt",
+  "goldRequired": 20,
   "entities": [
     {
       "type": "Exit",

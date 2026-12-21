@@ -1,6 +1,7 @@
 package UI;
 
 import Launcher.GamePanel;
+import Rules.GameRules;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -9,10 +10,6 @@ import java.awt.Graphics2D;
 import java.util.List;
 
 public class RuleListScreen extends Screen {
-    private static final List<String> GAME_RULES = List.of(
-            "Collect all the gold before the time runs out.",
-            "The exit opens only when all the gold is collected.",
-            "Falling rocks and exploding rocks hurt you.");
     private static final List<String> BUTTONS = List.of("ADD RULE", "DELETE LAST RULE", "BACK");
 
     public RuleListScreen(GamePanel gp) {
@@ -32,7 +29,7 @@ public class RuleListScreen extends Screen {
         g2.drawString(title, getXforCenteredText(title, g2), (int) (ts * 1.6));
 
         int y = (int) (ts * 2.5);
-        y = drawSection(g2, "Game rules", GAME_RULES, left, y, maxWidth);
+        y = drawSection(g2, "Game rules", GameRules.getLines(), left, y, maxWidth);
 
         List<String> mine = getGp().getRuleSet().describeAll();
         String heading = "Your rules (" + mine.size() + "/" + Rules.RuleSet.MAX_RULES + ")";

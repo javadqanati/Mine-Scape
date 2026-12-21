@@ -22,7 +22,7 @@ public class ScreenManager {
         new LoadScreen(gp);
         new RuleFormScreen(gp);
         new RuleListScreen(gp);
-        screens.put("STORY", screens.get("PLAY"));
+        new RuleBox(gp);
     }
 
     public Screen get(String key) {

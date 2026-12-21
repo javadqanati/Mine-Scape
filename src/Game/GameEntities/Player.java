@@ -16,6 +16,7 @@ public final class Player extends Character {
     private static final List<PowerUp> powerUps=new ArrayList<>();
     private static final LinkedList<Point> trail=new LinkedList<>();
     private static int collectedGolds;
+    private int levelGold;
     private static boolean invincible=false;
     private static int invincibleCounter = 0;
     private final  PlayerInputHandler playerInputHandler;
@@ -240,8 +241,7 @@ public final class Player extends Character {
         miningTicks = 0;
         setSpriteNum(1);
 
-        collectedGolds++;
-        getGp().getRuleEngine().fire(GameEventType.GOLD_COLLECTED);
+        collectGold();
         map[targetCol][targetRow] = PASSABLE_TILE_ID;
     }
 
@@ -299,6 +299,15 @@ public final class Player extends Character {
     public void addPowerUp(PowerUp pu)    { powerUps.add(pu); }
     public List<PowerUp> getPowerUps()    { return powerUps; }
     public int getCollectedGolds()    { return collectedGolds; }
+    public int getLevelGold()         { return levelGold; }
+    public void resetLevelGold()      { levelGold = 0; }
+
+    /** Gold counts twice: as money to spend, and as progress towards opening the exit. */
+    public void collectGold() {
+        collectedGolds++;
+        levelGold++;
+        getGp().getRuleEngine().fire(GameEventType.GOLD_COLLECTED);
+    }
     public void usePowerUp(String type) {
         powerUps.removeIf(pu -> {
             if (pu.getType().equals(type)) {

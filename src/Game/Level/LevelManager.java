@@ -54,6 +54,7 @@ public class LevelManager {
         System.out.println("Loading level index " + currentIndex + ", mapFile=" + lvl.mapFile());
         gp.getMine().loadMaze(lvl.mapFile());
         gp.getEntitySetter().loadEntities(lvl.entities(), lvl.enemies());
+        gp.getPlayer().resetLevelGold();
     }
 
     public void nextLevel() {
@@ -87,6 +88,10 @@ public class LevelManager {
         } catch (Exception e) {
             LOGGER.log(java.util.logging.Level.SEVERE, "Failed saving process ", e);
         }
+    }
+
+    public int getGoldRequired() {
+        return levels.get(currentIndex).goldRequired();
     }
 
     public int getCurrentIndex() {

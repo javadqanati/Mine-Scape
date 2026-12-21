@@ -3,6 +3,7 @@ package Launcher;
 import Utils.GameStateManager;
 import Game.Level.LevelManager;
 
+
 public class GameController {
     private final GamePanel gp;
     private final LevelManager lvlMgr;
@@ -20,6 +21,10 @@ public class GameController {
         loadPlayScreenForLevel(lvlMgr.getCurrentIndex());
     }
 
+    public LevelManager getLevelManager() {
+        return lvlMgr;
+    }
+
     public void restartGame() {
         gp.getPlayerManager().resetPlayer();
         gp.getScreenManager().get("PLAY").resetTimer();
@@ -34,14 +39,10 @@ public class GameController {
         gameStateManager.setMenu();
     }
 
-    private String getStoryPath(int levelIndex) {
-        return String.format("/stories/level%d.txt", levelIndex);
-    }
 
     public void loadPlayScreenForLevel(int levelIndex) {
         gp.getPlayerManager().resetPlayer();
         gp.getScreenManager().get("PLAY").resetTimer();
-        gp.getScreenManager().get("PLAY").loadRules(getStoryPath(levelIndex));
         gp.getRuleEngine().reset();
         gameStateManager.setLoad();
     }

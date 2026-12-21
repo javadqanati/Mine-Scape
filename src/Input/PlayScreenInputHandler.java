@@ -32,9 +32,6 @@ public class PlayScreenInputHandler extends ScreenInputHandler {
 
         getKeyboard().bindKey(KeyEvent.VK_ENTER, () -> {
             PlayScreen ps = (PlayScreen) screen;
-            if (gp.getGameStateManager().isRuleBox()) {
-                gp.getGameStateManager().setPlay();
-            }
             if (ps.isGameFinished()) {
                 int cmd = screen.getCommandNum();
                 if (cmd == 0) {
@@ -46,11 +43,6 @@ public class PlayScreenInputHandler extends ScreenInputHandler {
             }
         });
 
-        getKeyboard().bindKey(KeyEvent.VK_SPACE, () -> {
-            if (gp.getGameStateManager().isRuleBox()) {
-                gp.getGameStateManager().setPlay();
-            }
-        });
 
         getKeyboard().bindKey(KeyEvent.VK_P, () -> {
             if (gp.getGameStateManager().isPlaying()) {

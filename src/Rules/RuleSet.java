@@ -59,7 +59,7 @@ public class RuleSet {
                 try {
                     rules.add(parser.parse(line));
                 } catch (RuleSyntaxException e) {
-                    LOGGER.log(Level.WARNING, "Skipped invalid saved rule: " + line, e);
+                    LOGGER.warning("Skipped invalid saved rule \"" + line + "\": " + e.getMessage());
                 }
             }
         } catch (IOException e) {

@@ -1,7 +1,6 @@
 package Game.GameEntities;
 
 import Launcher.GamePanel;
-import Rules.GameEventType;
 
 import java.awt.image.BufferedImage;
 
@@ -25,8 +24,7 @@ public final class Gold extends Entity implements Interactable{
     @Override
     public void onPlayerInteract(Player player) {
         getGp().getAudioManager().playSE("Gold");
-        Player.setCollectedGolds(player.getCollectedGolds() + 1);
-        getGp().getRuleEngine().fire(GameEventType.GOLD_COLLECTED);
+        player.collectGold();
         player.getGp().getEntityManager().getEntities().remove(this);
     }
 }

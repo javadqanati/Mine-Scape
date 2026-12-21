@@ -23,6 +23,7 @@ public class InputManager {
         new GameOverInputHandler(keyboard, screens.get("GAMEOVER"), gp);
         new RuleListInputHandler(keyboard, screens.get("RULE_LIST"), gp);
         new RuleFormInputHandler(keyboard, screens.get("RULE_FORM"), gp);
+        new RuleBoxInputHandler(keyboard, screens.get("RULE_BOX"), gp);
 
         InputHandler inputHandler = new InputHandler(gsm, keyboard, playerHandler);
         gp.addKeyListener(inputHandler);
