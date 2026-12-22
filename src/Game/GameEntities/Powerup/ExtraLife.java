@@ -38,7 +38,7 @@ public final class ExtraLife extends PowerUp implements Interactable {
     @Override
     public void onPlayerInteract(Player player) {
         player.addPowerUp(createNewInstance());
-        getGp().getAudioManager().playSE("Memory Fragment");
+        getGp().getAudioManager().playSE("powerup");
         player.getGp().getEntityManager().getEntities().remove(this);
         apply();
     }

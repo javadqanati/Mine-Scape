@@ -39,6 +39,7 @@ public final class ExplodingRock extends Enemy {
                 if (distanceToPlayerInTiles() <= TRIGGER_TILES) {
                     state = State.ARMED;
                     ticks = 0;
+                    getGp().getAudioManager().playSE("fuse");
                 }
             }
             case ARMED -> {
@@ -57,6 +58,7 @@ public final class ExplodingRock extends Enemy {
         ticks = 0;
         if (distanceToPlayerInTiles() <= BLAST_TILES) hurtPlayer();
         getGp().getRuleEngine().fire(GameEventType.ROCK_EXPLODED);
+        getGp().getAudioManager().playSE("explosion");
     }
 
     @Override

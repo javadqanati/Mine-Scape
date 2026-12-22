@@ -10,6 +10,18 @@ public final class SoundEffect extends Sound {
         setSoundEffect("Cursor", "cursor");
         setSoundEffect("Next Level", "level_up");
         setSoundEffect("Game Over", "game_over");
+        setSoundEffect("confirm", "confirm");
+        setSoundEffect("denied", "denied");
+        setSoundEffect("exit_open", "exit_open");
+        setSoundEffect("explosion", "explosion");
+        setSoundEffect("fuse", "fuse");
+        setSoundEffect("Game Over", "game_over");
+        setSoundEffect("gold", "gold");
+        setSoundEffect("hurt", "hurt");
+        setSoundEffect("mine", "mine");
+        setSoundEffect("powerup", "powerup");
+        setSoundEffect("rock_land", "rock_land");
+        setSoundEffect("rock_shake", "rock_shake");
     }
 
     public void setSoundEffect(String name, String path) {

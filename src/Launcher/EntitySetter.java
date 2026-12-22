@@ -26,6 +26,8 @@ public class EntitySetter {
             e.setWorldY(cfg.y() * gp.getTileSize());
             entityManager.addEntity(e);
         }
+
+
         for (EntityConfig cfg : enemies) {
             Enemy e = (Enemy) EntityFactory.create(cfg.type(), gp);
             e.setWorldX(cfg.x() * gp.getTileSize());

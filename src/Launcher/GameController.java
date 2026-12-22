@@ -37,6 +37,7 @@ public class GameController {
         gp.getScreenManager().get("PLAY").resetTimer();
         lvlMgr.loadCurrentLevel();
         gameStateManager.setMenu();
+        gp.getAudioManager().playCurrentTrack();
     }
 
 

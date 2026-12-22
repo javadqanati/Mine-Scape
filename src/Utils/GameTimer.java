@@ -6,10 +6,8 @@ import java.text.DecimalFormat;
 public class GameTimer {
     private final double startSeconds;
     private double remainingTime;
-
     private final DecimalFormat df = new DecimalFormat("#0");
     private volatile boolean frozen = false;
-
     private long lastUpdateTime;
 
     public GameTimer(double startSeconds) {
@@ -46,22 +44,20 @@ public class GameTimer {
         lastUpdateTime = System.nanoTime();
     }
 
-    public boolean isFinished() {
-        return remainingTime <= 0;
-    }
 
     public void reset() {
         remainingTime = startSeconds;
         lastUpdateTime = System.nanoTime();
     }
 
+    public boolean isFinished() {
+        return remainingTime <= 0;
+    }
     public String getFormatted() {
         return df.format(remainingTime) + "s";
     }
-
     public double getRemainingSeconds() {
         return remainingTime;
     }
-
     public void addTime(double s) { remainingTime += s; }
 }

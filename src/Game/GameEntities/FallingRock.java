@@ -37,6 +37,7 @@ public final class FallingRock extends Enemy {
                 if (playerBelowInColumn()) {
                     state = State.SHAKING;
                     ticks = 0;
+                    getGp().getAudioManager().playSE("rock_shake");
                 }
             }
             case SHAKING -> shake();
@@ -55,12 +56,14 @@ public final class FallingRock extends Enemy {
 
     private void fall() {
         if (touchesPlayer()) {
+            getGp().getAudioManager().playSE("rock_land");
             hurtPlayer();
             remove();
             return;
         }
         if (blockedBelow()) {
             getGp().getRuleEngine().fire(GameEventType.ROCK_FELL);
+            getGp().getAudioManager().playSE("rock_land");
             remove();
             return;
         }

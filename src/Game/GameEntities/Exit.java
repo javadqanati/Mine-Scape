@@ -6,9 +6,9 @@ import UI.Screen;
 
 import java.awt.image.BufferedImage;
 
-/** The exit of a level. It stays locked until the player has mined the gold the level asks for. */
 public final class Exit extends Entity implements Interactable {
     private BufferedImage lockedSprite;
+    private long lastDeniedSound;
 
     public Exit(GamePanel gp) {
         super(gp);
@@ -45,6 +45,11 @@ public final class Exit extends Entity implements Interactable {
         Screen screen = getGp().getScreenManager().all().get("PLAY");
         if (missing > 0) {
             screen.showNotification("The exit is locked. Mine " + missing + " more gold.");
+            long now = System.currentTimeMillis();
+            if (now - lastDeniedSound > 1500) {
+                getGp().getAudioManager().playSE("denied");
+                lastDeniedSound = now;
+            }
             return;
         }
         if (screen instanceof GameFinishable finishable) {

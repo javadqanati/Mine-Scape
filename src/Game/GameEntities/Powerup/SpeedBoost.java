@@ -28,7 +28,7 @@ public final class SpeedBoost extends PowerUp implements TimedPowerUp, Interacta
     @Override
     public void onPlayerInteract(Player player) {
         player.addPowerUp(createNewInstance());
-        getGp().getAudioManager().playSE("Memory Fragment");
+        getGp().getAudioManager().playSE("powerup");
         player.getGp().getEntityManager().getEntities().remove(this);
         apply();
     }

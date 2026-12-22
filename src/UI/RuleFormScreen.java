@@ -76,10 +76,12 @@ public class RuleFormScreen extends Screen {
     public void save() {
         try {
             getGp().getRuleSet().add(buildRuleText());
+            getGp().getAudioManager().playSE("confirm");
             goBackToList();
         } catch (RuleSyntaxException e) {
             message = e.getMessage();
             messageTimer = 0;
+            getGp().getAudioManager().playSE("denied");
         }
     }
 

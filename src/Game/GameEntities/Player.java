@@ -53,6 +53,7 @@ public final class Player extends Character {
 
     public void takeDamage(int amount){
         if (invincible) return;
+        getGp().getAudioManager().playSE("hurt");
         setHealth(Math.max(0, getHealth() - amount));
         invincible = true;
         invincibleCounter = 0;
@@ -241,6 +242,7 @@ public final class Player extends Character {
         miningTicks = 0;
         setSpriteNum(1);
 
+        getGp().getAudioManager().playSE("mine");
         collectGold();
         map[targetCol][targetRow] = PASSABLE_TILE_ID;
     }
@@ -306,6 +308,10 @@ public final class Player extends Character {
     public void collectGold() {
         collectedGolds++;
         levelGold++;
+        int required = getGp().getGameController().getLevelManager().getGoldRequired();
+        if (required > 0 && levelGold == required) {
+            getGp().getAudioManager().playSE("exit_open");
+        }
         getGp().getRuleEngine().fire(GameEventType.GOLD_COLLECTED);
     }
     public void usePowerUp(String type) {

@@ -20,10 +20,6 @@ public class GameLoop implements Runnable {
         thread.start();
     }
 
-    public void stop() {
-        thread = null;
-    }
-
     @Override
     public void run() {
         double drawInterval = 1_000_000_000.0 / fps;

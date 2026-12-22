@@ -62,7 +62,12 @@ public class GamePanel extends JPanel {
         LevelManager lvlMgr=new LevelManager(this, levelFiles);
         lvlMgr.loadCurrentLevel();
         gameController=new GameController(this, lvlMgr, gameStateManager);
+
+
         persistence=new FilePersistenceService(this);
+
+
+        
         persistence.loadConfig();
         screenManager=new ScreenManager(this);
         hudRenderer=new HUDRenderer(gameStateManager, screenManager.all());

@@ -91,18 +91,20 @@ public abstract class Entity implements DirectionType {
     public BufferedImage getCurrentSprite() {
         return getCurrentSprite(direction, getSpriteNum());
     }
-    public void setDirection(DirectionType dirType) {
-        if (!(dirType instanceof Direction)) {
-            throw new IllegalArgumentException("Invalid direction: " + dirType);
-        }
-        this.direction = (Direction) dirType;
-    }
     public void setSpriteFrames(DirectionType dirType, BufferedImage... frames) {
         if (!(dirType instanceof Direction)) {
             throw new IllegalArgumentException("Invalid direction: " + dirType);
         }
         sprites.put((Direction) dirType, frames);
     }
+
+    public void setDirection(DirectionType dirType) {
+        if (!(dirType instanceof Direction)) {
+            throw new IllegalArgumentException("Invalid direction: " + dirType);
+        }
+        this.direction = (Direction) dirType;
+    }
+
     public DirectionType getDirection() {
         return direction;
     }
@@ -110,6 +112,7 @@ public abstract class Entity implements DirectionType {
     public static DirectionType DOWN()  { return Direction.DOWN; }
     public static DirectionType LEFT()  { return Direction.LEFT; }
     public static DirectionType RIGHT() { return Direction.RIGHT; }
+
     public Rectangle getSolidArea() { return solidArea; }
     public void setSolidArea(Rectangle solidArea) {
         this.solidArea = solidArea;
