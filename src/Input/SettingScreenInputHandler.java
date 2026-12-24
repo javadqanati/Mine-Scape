@@ -19,11 +19,12 @@ public class SettingScreenInputHandler extends ScreenInputHandler {
 
 
         setOptionActions(List.of(
-                () -> GamePanel.getWindowManager().toggleFullscreen(),
-                () -> getGp().getAudioManager().toggleMusicMute(),
-                () -> getGp().getAudioManager().toggleSfxMute(),
+                () -> { GamePanel.getWindowManager().toggleFullscreen(); getGp().getPersistence().saveConfig(); },
+                () -> { getGp().getAudioManager().toggleMusicMute();     getGp().getPersistence().saveConfig(); },
+                () -> { getGp().getAudioManager().toggleSfxMute();       getGp().getPersistence().saveConfig(); },
                 () -> getGp().getGameStateManager().setMenu()
         ));
+
         getScreen().setCommandNum(0);
         bindKeys();
     }

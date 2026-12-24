@@ -7,13 +7,12 @@ import Rules.GameEventType;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.LinkedList;
+import java.util.*;
 import java.util.List;
 
 public final class Player extends Character {
     private static final List<PowerUp> powerUps=new ArrayList<>();
+    private static final List<PowerUp> pendingPowerUps = new ArrayList<>();
     private static final LinkedList<Point> trail=new LinkedList<>();
     private static int collectedGolds;
     private int levelGold;
@@ -304,7 +303,6 @@ public final class Player extends Character {
     public int getLevelGold()         { return levelGold; }
     public void resetLevelGold()      { levelGold = 0; }
 
-    /** Gold counts twice: as money to spend, and as progress towards opening the exit. */
     public void collectGold() {
         collectedGolds++;
         levelGold++;
@@ -314,15 +312,23 @@ public final class Player extends Character {
         }
         getGp().getRuleEngine().fire(GameEventType.GOLD_COLLECTED);
     }
+
     public void usePowerUp(String type) {
-        powerUps.removeIf(pu -> {
+        for (Iterator<PowerUp> it = powerUps.iterator(); it.hasNext(); ) {
+            PowerUp pu = it.next();
             if (pu.getType().equals(type)) {
-                pu.apply();
-                return true;
+                it.remove();
+                pendingPowerUps.add(pu);
+                return;
             }
-            return false;
-        });
+        }
     }
+
+    public void applyPendingPowerUps() {
+        for (PowerUp pu : pendingPowerUps) pu.apply();
+        pendingPowerUps.clear();
+    }
+
     public int getScreenX()               { return screenX; }
     public int getScreenY()               { return screenY; }
     public static void setCollectedGolds(int collectedGolds) {

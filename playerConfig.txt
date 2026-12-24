@@ -1,1 +1,5 @@
 ExtraLife
+SpeedBoost
+SpeedBoost
+ExtraLife
+TimeFreeze

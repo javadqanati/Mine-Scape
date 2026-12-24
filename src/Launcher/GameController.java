@@ -13,6 +13,7 @@ public class GameController {
         this.gp = gp;
         this.lvlMgr = lvlMgr;
         this.gameStateManager = gameStateManager;
+
     }
 
     public void onLevelComplete() {
@@ -37,7 +38,7 @@ public class GameController {
         gp.getScreenManager().get("PLAY").resetTimer();
         lvlMgr.loadCurrentLevel();
         gameStateManager.setMenu();
-        gp.getAudioManager().playCurrentTrack();
+
     }
 
 

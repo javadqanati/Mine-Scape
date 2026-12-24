@@ -3,6 +3,8 @@ package Launcher;
 
 import Game.GameEntities.Enemy;
 import Game.GameEntities.Entity;
+import UI.PlayScreen;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -40,13 +42,16 @@ public class GameRenderer extends JPanel {
 
     public static void update() {
         if (gp.getGameStateManager().isPlaying()) {
+            gp.getPlayer().applyPendingPowerUps();
             gp.getPlayerManager().getPlayer().update();
             for (Enemy e : gp.getEntityManager().getEnemies()) {
                 e.update();
             }
             gp.getRuleEngine().update();
             gp.getEntityManager().getEnemies().removeIf(Enemy::isRemoved);
-        }
+        } else {
+        ((PlayScreen) gp.getScreenManager().get("PLAY")).getTimer().update(false);
+    }
         if (gp.getGameStateManager().isPaused()) {
             gp.getGameStateManager().setPause();
         }

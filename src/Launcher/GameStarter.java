@@ -6,6 +6,7 @@ public class GameStarter {
         WindowManager windowManager = new WindowManager(gamePanel);
         gamePanel.setWindowManager(windowManager);
         gamePanel.getPersistence().applyDisplaySettings();
+        gamePanel.getAudioManager().playCurrentTrack();
         gamePanel.getGameController().setUpGame();
         gamePanel.getLoop().start();
     }
