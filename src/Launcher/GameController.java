@@ -17,6 +17,10 @@ public class GameController {
     }
 
     public void onLevelComplete() {
+        if (!lvlMgr.hasNextLevel()) {
+            gp.getGameStateManager().setMenu();
+            return;
+        }
         lvlMgr.nextLevel();
         gp.getEntitySetter().loadEntities(lvlMgr.getEntityConfigs(), lvlMgr.getEnemyConfigs());
         loadPlayScreenForLevel(lvlMgr.getCurrentIndex());

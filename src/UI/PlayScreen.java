@@ -70,28 +70,33 @@ public class PlayScreen extends Screen implements GameFinishable {
     @Override
     public void draw(Graphics2D g2) {
         if (optionsOn) {
+            boolean lastLevel = !getGp().getGameController().getLevelManager().hasNextLevel();
+
             g2.setFont(getScreenfont().deriveFont(Font.BOLD, 50f));
             g2.setColor(Color.BLUE);
-            String title = "Level Complete!";
+            String title = lastLevel ? "You Escaped the Mine!" : "Level Complete!";
             int x = getXforCenteredText(title, g2);
             int y = getGp().getTileSize() * 3;
             g2.drawString(title, x, y);
 
             g2.setFont(getScreenfont().deriveFont(Font.BOLD, 36f));
             g2.setColor(Color.white);
-            String text = "Next Level";
-            x = getXforCenteredText(text, g2);
             y += (int) (getGp().getTileSize() * 3.5);
-            g2.drawString(text, x, y);
-            if(getCommandNum() == 0){
-                g2.drawString(">", x - getGp().getTileSize(), y);
+
+            if (!lastLevel) {
+                String next = "Next Level";
+                x = getXforCenteredText(next, g2);
+                g2.drawString(next, x, y);
+                if (getCommandNum() == 0) {
+                    g2.drawString(">", x - getGp().getTileSize(), y);
+                }
+                y += getGp().getTileSize();
             }
 
-            text = "Quit";
-            x = getXforCenteredText(text, g2);
-            y += getGp().getTileSize();
-            g2.drawString(text, x, y);
-            if(getCommandNum() == 1){
+            String quit = "Quit";
+            x = getXforCenteredText(quit, g2);
+            g2.drawString(quit, x, y);
+            if (lastLevel || getCommandNum() == 1) {
                 g2.drawString(">", x - getGp().getTileSize(), y);
             }
             return;

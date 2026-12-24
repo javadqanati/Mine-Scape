@@ -33,11 +33,10 @@ public class PlayScreenInputHandler extends ScreenInputHandler {
         getKeyboard().bindKey(KeyEvent.VK_ENTER, () -> {
             PlayScreen ps = (PlayScreen) screen;
             if (ps.isGameFinished()) {
-                int cmd = screen.getCommandNum();
-                if (cmd == 0) {
+                boolean lastLevel = !gp.getGameController().getLevelManager().hasNextLevel();
+                if (!lastLevel && screen.getCommandNum() == 0) {
                     gp.getGameController().onLevelComplete();
-                }
-                if (cmd == 1){
+                } else {
                     gp.getGameStateManager().setMenu();
                 }
             }

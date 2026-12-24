@@ -49,6 +49,10 @@ public class LevelManager {
         loadCurrentLevel();
     }
 
+    public boolean hasNextLevel() {
+        return currentIndex < levels.size() - 1;
+    }
+
     public void loadCurrentLevel() {
         Level lvl = levels.get(currentIndex);
         System.out.println("Loading level index " + currentIndex + ", mapFile=" + lvl.mapFile());

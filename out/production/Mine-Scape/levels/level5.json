@@ -1,9 +1,148 @@
 {
-    "mapFile": "/maps/level5.txt",
+  "mapFile": "/maps/level1.txt",
+  "goldRequired": 20,
   "entities": [
-    { "type": "Exit",            "x": 24, "y": 39 }
+    {
+      "type": "Exit",
+      "x": 50,
+      "y": 62
+    },
+    {
+      "type": "SpeedBoost",
+      "x": 27,
+      "y": 12
+    },
+    {
+      "type": "ExtraLife",
+      "x": 39,
+      "y": 20
+    },
+    {
+      "type": "TimeFreeze",
+      "x": 43,
+      "y": 36
+    },
+    {
+      "type": "SpeedBoost",
+      "x": 54,
+      "y": 40
+    },
+    {
+      "type": "TimeFreeze",
+      "x": 55,
+      "y": 12
+    },
+    {
+      "type": "ExtraLife",
+      "x": 15,
+      "y": 34
+    },
+    {
+      "type": "ExtraLife",
+      "x": 46,
+      "y": 55
+    }
   ],
   "enemies": [
-
+    {
+      "type": "FallingRock",
+      "x": 24,
+      "y": 10
+    },
+    {
+      "type": "FallingRock",
+      "x": 29,
+      "y": 10
+    },
+    {
+      "type": "FallingRock",
+      "x": 48,
+      "y": 10
+    },
+    {
+      "type": "FallingRock",
+      "x": 22,
+      "y": 32
+    },
+    {
+      "type": "FallingRock",
+      "x": 27,
+      "y": 32
+    },
+    {
+      "type": "FallingRock",
+      "x": 50,
+      "y": 32
+    },
+    {
+      "type": "FallingRock",
+      "x": 25,
+      "y": 54
+    },
+    {
+      "type": "FallingRock",
+      "x": 31,
+      "y": 54
+    },
+    {
+      "type": "FallingRock",
+      "x": 37,
+      "y": 54
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 36,
+      "y": 9
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 54,
+      "y": 10
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 57,
+      "y": 14
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 39,
+      "y": 23
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 35,
+      "y": 31
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 45,
+      "y": 37
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 12,
+      "y": 32
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 12,
+      "y": 58
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 32,
+      "y": 56
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 47,
+      "y": 58
+    },
+    {
+      "type": "ExplodingRock",
+      "x": 55,
+      "y": 57
+    }
   ]
-  }
+}
