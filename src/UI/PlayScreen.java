@@ -12,7 +12,7 @@ import java.awt.image.BufferedImage;
 public class PlayScreen extends Screen implements GameFinishable {
     private final BufferedImage goldImg;
     private final BufferedImage full_heart, half_heart, heart_blank;
-    private static final GameTimer timer  = new GameTimer(120);
+    private static final GameTimer timer  = new GameTimer(400);
     private static boolean gameFinished   = false;
     private static boolean optionsOn      = false;
 
